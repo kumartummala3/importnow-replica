@@ -427,7 +427,7 @@ function initGlobe(){
  for(let la=-60;la<=78;la+=1.6)for(let lo=-180;lo<180;lo+=1.6/Math.cos(la*Math.PI/180)){if(L.some(e=>((lo-e[0])/e[2])**2+((la-e[1])/e[3])**2<1)){const n=Math.sin(lo*.7)*Math.cos(la*.9);x.fillStyle=n>.3?'#d9c79a':n>-.3?'#c2b07e':'#8aa06a';x.beginPath();x.arc((lo+180)/360*2048,(90-la)/180*1024,3.2,0,7);x.fill()}}
  const grp=new THREE.Group();sc.add(grp);
  const earth=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));grp.add(earth);
- const TL=new THREE.TextureLoader(),AS='assets/';let clouds;
+ const TL=new THREE.TextureLoader(),AS='';let clouds;
  sc.add(new THREE.AmbientLight('#8fa6d0',.95));const sun=new THREE.DirectionalLight('#ffffff',1.1);sun.position.set(-2,3,5);sc.add(sun);
  TL.load(AS+'earth_atmos_2048.jpg',t=>{const mk=sp=>earth.material=new THREE.MeshPhongMaterial(sp?{map:t,specularMap:sp,specular:new THREE.Color('#4a6a99'),shininess:16}:{map:t});TL.load(AS+'earth_specular_2048.jpg',mk,undefined,()=>mk(null))});
  TL.load(AS+'earth_clouds_1024.png',t=>{clouds=new THREE.Mesh(new THREE.SphereGeometry(1.012,64,48),new THREE.MeshPhongMaterial({map:t,transparent:true,opacity:.5,depthWrite:false}));grp.add(clouds)});
